@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questionário SETia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: convite profissional, direto, de quem respeita o tempo do professor
+   IDEA: um roteiro de filmagem: cada parte é uma cena curta que diz o que vai decidir no app
+   PICTURE: o próprio formulário, em cartões limpos; a marca aparece uma vez, no topo
+   COLOUR/TYPE: design system SETia (sala-escura, feixe, luz-do-projetor, dado); Oswald + IBM Plex Sans
+   LAYOUT: cabeçalho escuro curto, barra de progresso por parte, uma coluna de 720 px, envio no fim */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6FB,#071330);--card:light-dark(#FFFFFF,#0E1D42);--ink:light-dark(#071330,#FFFFFF);--mut:light-dark(#5B6B8C,#9FB0D0);--line:light-dark(#DCE2EC,#2A3550);--acc:light-dark(#8A6408,#F2C94C);--chip:light-dark(#F4F6FB,#071330);--on:light-dark(#071330,#F2C94C);--onink:light-dark(#FFFFFF,#071330);--sala:#071330;--luz:#F2C94C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--luz);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topo{background:var(--sala);color:#fff}
+.topo .in{max-width:720px;margin:0 auto;padding:24px max(5vw,16px) 40px}
+.logo{display:block;height:44px;width:auto}
+.topo h1{font-size:clamp(30px,6vw,44px);margin:32px 0 14px}
+.topo p{color:#C9D4EA;margin:0 0 20px;max-width:36em}
+.fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2A3550;border-bottom:1px solid #2A3550}
+.fatos div{padding:12px 12px 12px 0}
+.fatos div+div{padding-left:12px;border-left:1px solid #2A3550}
+.fatos b{display:block;font:500 22px/1.1 Oswald,sans-serif;color:var(--luz)}
+.fatos span{font-size:13px;color:#9FB0D0}
+</style>
+<header class="topo">
+ <div class="in">
+  <svg id="lfb" class="logo" hidden viewBox="0 0 300 100" role="img" aria-label="SETia"><polygon points="20,50 110,8 110,92" fill="#2A3550"/><g fill="#8DB8FF"><circle cx="45" cy="60" r="2"/><circle cx="60" cy="52" r="2"/><circle cx="72" cy="62" r="2"/><circle cx="80" cy="42" r="2"/><circle cx="92" cy="36" r="2"/><circle cx="98" cy="55" r="2"/><circle cx="104" cy="25" r="2"/></g><circle cx="20" cy="50" r="6" fill="none" stroke="#F2C94C" stroke-width="5"/><text x="125" y="66" font-family="Oswald,sans-serif" font-weight="500" font-size="44" letter-spacing="3" fill="#fff">SET<tspan fill="#F2C94C" font-weight="300">ia</tspan></text></svg>
+  <img class="logo" src="setia-logo.svg" alt="SETia, saúde que aponta para o futuro" width="133" height="44" onerror="this.hidden=true;document.getElementById('lfb').removeAttribute('hidden')">
+  <h1>Robson, vamos desenhar o seu app de avaliação</h1>
+  <p>Cada parte deste questionário decide uma coisa concreta no aplicativo, e isso está escrito no começo dela. Responda o que fizer sentido: pergunta em branco também informa. As respostas ficam guardadas neste aparelho até você enviar.</p>
+  <div class="fatos"><div><b>10 min</b><span>tempo médio</span></div><div><b>7 partes</b><span>curtas</span></div><div><b>Sem dados</b><span>de alunos</span></div></div>
+ </div>
+</header>
+
+<style>
+.barra{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.barra .in{max-width:720px;margin:0 auto;padding:10px max(5vw,16px);display:flex;align-items:center;gap:12px}
+.seg{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.seg a{display:block;height:8px;background:var(--line);position:relative}
+.seg a i{position:absolute;inset:0 auto 0 0;background:var(--acc);width:0;transition:width .3s}
+.barra span{font-size:13px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:7.5em;text-align:right}
+</style>
+<div class="barra"><div class="in"><nav class="seg" id="seg" aria-label="Partes do questionário"></nav><span id="pt" role="status"></span></div></div>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 48px}
+.parte{scroll-margin-top:64px;margin:0 0 32px}
+.parte .cab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline;margin-bottom:12px}
+.parte .n{font:300 44px/1 Oswald,sans-serif;color:var(--acc);grid-row:span 2}
+.parte h2{font-size:clamp(24px,4vw,30px)}
+.decide{font-size:14px;color:var(--mut);margin:0}
+.decide b{color:var(--ink);font-weight:500}
+.cartao{background:var(--card);border:1px solid var(--line)}
+.q{padding:18px 20px;border-top:1px solid var(--line)}
+.q:first-child{border-top:0}
+.q fieldset{border:0;margin:0;padding:0;min-width:0}
+.q legend,.q label.t{display:block;font-weight:500;margin:0 0 4px;padding:0}
+.q .ajuda{font-size:13px;color:var(--mut);margin:0 0 10px}
+.q .ajuda:empty{display:none}
+.q legend+.op,.q label.t+input,.q label.t+textarea{margin-top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op button{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--chip);border-radius:4px;cursor:pointer;text-align:left;line-height:1.3}
+.op button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}
+.q input,.q textarea{display:block;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--mut);background:var(--chip);padding:8px 12px;font-size:16px}
+.q textarea{min-height:88px;resize:vertical}
+.pr{list-style:none;margin:0;padding:0}
+.pr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.pr li:first-child{border-top:0;padding-top:4px}
+.tres{display:grid;grid-template-columns:repeat(3,auto);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tres button{min-height:40px;padding:0 12px;border:0;background:var(--chip);cursor:pointer;font-size:14px;white-space:nowrap}
+.tres button+button{border-left:1px solid var(--line)}
+.tres button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:500}
+@media(max-width:560px){.q{padding:16px}.pr li{grid-template-columns:minmax(0,1fr)}.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.tres button{padding:0 6px}}
+</style>
+<main id="form"></main>
+
+<style>
+.fim{background:var(--sala);color:#fff}
+.fim .in{max-width:720px;margin:0 auto;padding:clamp(32px,6vw,56px) max(5vw,16px)}
+.fim h2{font-size:clamp(28px,5vw,38px);margin-bottom:10px}
+.fim p{color:#C9D4EA;margin:0 0 20px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.acoes a,.acoes button{display:inline-flex;align-items:center;gap:20px;min-height:52px;padding:0 20px;border:0;border-radius:4px;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer}
+.b1{background:var(--luz);color:var(--sala)}
+.b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #9FB0D0}
+.fim .nota{font-size:13px;color:#9FB0D0;margin:16px 0 0}
+.fim textarea{display:block;width:100%;min-height:200px;background:#0E1D42;color:#E6EBF5;border:1px solid #2A3550;padding:12px;font:13px/1.5 "IBM Plex Sans",sans-serif;margin-top:14px}
+.rod{max-width:720px;margin:0 auto;padding:16px max(5vw,16px) 28px;font-size:13px;color:#9FB0D0;border-top:1px solid #2A3550}
+</style>
+<footer class="fim" id="envio">
+ <div class="in">
+  <h2>Enviar para a Fernanda</h2>
+  <p id="resumo">Responda o que puder antes de enviar.</p>
+  <div class="acoes">
+   <a class="b1" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar pelo WhatsApp <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M18 6l-1.43 1.39L24.15 15H4v2h20.15l-7.58 7.61L18 26l10-10z"/></svg></a>
+   <a class="b2" id="em" href="mailto:" target="_blank" rel="noopener">Enviar por e-mail</a>
+   <button class="b2" id="cp" type="button">Copiar respostas</button>
+  </div>
+  <p class="nota" id="aviso" role="status">O WhatsApp abre com as respostas já escritas; é só escolher a conversa.</p>
+  <textarea id="txt" readonly hidden aria-label="Respostas em texto"></textarea>
+ </div>
+ <div class="rod">SETia · saúde que aponta para o futuro</div>
+</footer>
+
+<script>
+{
+/* [id, pergunta, tipo, opções, ajuda, condição] — tipos: um, varios, texto, longo, prio */
+const P=[
+ {t:'Sua rotina',d:'o tamanho dos planos, quantos professores por conta e se o app precisa lembrar das reavaliações.',q:[
+  ['onde','Onde você atende?','varios',['Academia','Estúdio próprio','Casa do aluno','Ao ar livre','On-line']],
+  ['ativos','Quantos alunos ativos você tem?','um',['Até 20','21 a 50','51 a 100','Mais de 100']],
+  ['reav','De quanto em quanto tempo reavalia cada aluno?','um',['Todo mês','A cada 2 meses','A cada 3 meses','Sem regularidade']],
+  ['tempo','Quanto tempo leva hoje uma avaliação, da anamnese ao relatório entregue?','um',['Menos de 30 min','30 a 60 min','Mais de 1 hora'],'Serve de ponto de partida para medir se o app economiza tempo.'],
+  ['outros','Outros professores avaliam os seus alunos?','um',['Sim','Não'],'Se sim, o app precisa de várias contas e avisa quando o avaliador muda.'],
+  ['idade','Faixas de idade dos seus alunos','varios',['Até 17 anos','18 a 39','40 a 59','60 ou mais'],'Cada equação de gordura vale para uma faixa de idade; menores de 18 exigem termo assinado pelo responsável.'],
+  ['ferram','Que programa você usa hoje e o que mais incomoda nele?','longo']]},
+ {t:'Protocolos e medidas',d:'quais equações o app calcula e como as medidas são digitadas.',q:[
+  ['prot','Quais protocolos de dobras você usa?','varios',['Pollock 7 dobras','Pollock 3 dobras','Petroski','Guedes','Durnin e Womersley','Outro']],
+  ['metodo','Usa outro método de composição corporal?','varios',['Bioimpedância','Só perimetria','Nenhum']],
+  ['bia','Qual aparelho de bioimpedância?','texto',null,'',['metodo','Bioimpedância']],
+  ['rep','Quantas vezes mede cada dobra?','um',['Uma','Duas','Três, com média','Três, com mediana'],'Com 2 ou 3 medidas, o app calcula o seu erro de medida e diz quando uma mudança é real.'],
+  ['supra','No somatotipo, a dobra "supraespinhal" é medida no mesmo ponto da suprailíaca do Pollock?','um',['Mesmo ponto','Pontos diferentes','Não sei'],'Confirma um número do relatório do F. S.: se for o mesmo ponto, a endomorfia dele está superestimada.'],
+  ['testes','Além das medidas, quais testes você aplica?','varios',['Pressão arterial','FC de repouso','VO2','Força','Flexibilidade','Resistência muscular','Postura com fotos','Testes funcionais para idosos','Nenhum']]]},
+ {t:'Funcionalidades',d:'a ordem em que as funções são construídas. "Essencial" entra no piloto.',q:[
+  ['func','Prioridade de cada função','prio',['Usar no celular sem internet e enviar depois','Digitar 2 ou 3 medidas por dobra','Escolher o protocolo por aluno','Relatório em PDF com a sua logo','Enviar o relatório por WhatsApp','Área do aluno com a evolução','Aluno preencher anamnese e PAR-Q antes','Lembrete de reavaliação','Metas por aluno','Comparar duas avaliações quaisquer','Testes físicos junto da composição','Fotos de evolução','Painel com todos os alunos','Exportar para planilha','Agenda de avaliações','Cobrança dos alunos']],
+  ['funcout','Faltou alguma função importante?','longo']]},
+ {t:'Indicadores e saúde',d:'o que aparece no relatório e quais dados de saúde o app guarda. Pela LGPD, só se guarda o que tem uso.',q:[
+  ['ind','Quais resultados quer ver em cada avaliação?','varios',['% de gordura','Massa gorda e massa livre de gordura','Massa muscular estimada','IMC com classificação','Cintura com classificação de risco','Relação cintura-quadril','Relação cintura-estatura','Somatotipo','Gasto energético de repouso','Peso-alvo','Soma das dobras']],
+  ['aviso','Quer que o app avise quando uma medida variar demais entre avaliações?','um',['Sim','Não'],'Pega erro de digitação ou de medida antes de o relatório chegar ao aluno.'],
+  ['saude','Quais dados de saúde, além do PAR-Q, você realmente usa?','varios',['Medicamentos','Lesões e cirurgias','Exames recentes','Liberação médica','Ciclo menstrual ou gestação','Sono e estresse','Nenhum']],
+  ['cond','Quer registrar as condições do dia (horário, jejum, treino na véspera)?','um',['Sim','Não'],'Hidratação e treino recente mudam dobras e perímetros.'],
+  ['campo','Algum campo da sua ficha atual ficou de fora?','longo',null,'Se puder, mande uma foto da ficha em branco junto com as respostas.']]},
+ {t:'Histórico do F. S.',d:'se as 4 avaliações já registradas (27/01 a 28/04/2026) podem ser recalculadas. Hoje o % de gordura delas está como valor importado, porque faltam as 7 dobras.',q:[
+  ['h7','Você tem as 7 dobras dessas 4 avaliações?','um',['De todas','De algumas','Não']],
+  ['hsoma','Tem as medidas do somatotipo das 3 primeiras?','um',['Sim','Não'],'O relatório trouxe só as da última.'],
+  ['hant','Há avaliações dele anteriores a 27/01/2026 com todos os dados?','um',['Sim','Incompletas','Não']],
+  ['hantq','Quantas e de quais datas?','texto',null,'',['hant','Sim']],
+  ['hmesmo','Foram feitas por você, com o mesmo adipômetro?','um',['Sim','Não'],'',['hant','Sim']]]},
+ {t:'Relatório',d:'o modelo de relatório e o que o aluno vê no app.',q:[
+  ['relent','Como você entrega o relatório hoje?','varios',['Impresso','PDF no WhatsApp','E-mail','Mostro na tela']],
+  ['relvers','O aluno deve receber o relatório completo ou um resumo?','um',['Completo','Resumo','Os dois']],
+  ['relnota','O aluno pode ler as suas notas sobre a avaliação?','um',['Sim','Não','Só as que eu marcar']],
+  ['reltxt','Quer um texto automático explicando o resultado em linguagem simples?','um',['Sim','Não']],
+  ['relter','O que o aluno mais pergunta ou não entende no relatório de hoje?','longo']]},
+ {t:'Uso e preço',d:'se o app precisa funcionar sem internet e o valor dos planos.',q:[
+  ['apar','Em que aparelho vai usar o app ao medir?','varios',['Celular Android','iPhone','Tablet','Computador']],
+  ['net','Como é a internet onde você avalia?','um',['Boa','Instável','Não tem']],
+  ['paga','Quanto paga hoje por programas de avaliação ou treino, por mês?','um',['Nada','Até R$ 30','R$ 30 a R$ 80','Mais de R$ 80']],
+  ['pagaria','Quanto pagaria por mês por um app com o que marcou como essencial?','um',['Até R$ 20','R$ 20 a R$ 50','R$ 50 a R$ 100','Mais de R$ 100']],
+  ['modelo','Prefere pagar como?','um',['Valor fixo por mês','Por número de alunos','Por avaliação']],
+  ['indica','Quantos professores conhecidos usariam o app?','um',['Nenhum','1 a 5','Mais de 5'],'Eles podem ser convidados para a fase de teste.'],
+  ['piloto','Topa testar a versão piloto por 2 meses, com uma conversa a cada 15 dias?','um',['Sim','Não']],
+  ['mais','Quer acrescentar alguma coisa?','longo']]}
+];
+const KEY='setia_quest_robson_v2';let A={};
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(_){}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const has=k=>{const v=A[k];return Array.isArray(v)?v.length>0:v!=null&&String(v).trim()!==''};
+const visible=q=>{const c=q[5];if(!c)return true;const v=A[c[0]];return Array.isArray(v)?v.includes(c[1]):v===c[1]};
+const itens=p=>p.q.filter(visible).flatMap(q=>q[2]==='prio'?q[3].map((_,j)=>q[0]+'_'+j):[q[0]]);
+
+function qHTML(q){
+ const [id,l,t,o,aj]=q,a=`<p class="ajuda">${esc(aj||'')}</p>`;
+ if(t==='um'||t==='varios')return `<div class="q" data-q="${id}"><fieldset><legend>${esc(l)}</legend>${a}<div class="op" ${t==='um'?'role="radiogroup"':''}>${o.map(x=>`<button type="button" data-k="${id}" data-t="${t}" data-v="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join('')}</div></fieldset></div>`;
+ if(t==='prio')return `<div class="q" data-q="${id}"><fieldset><legend class="sr">${esc(l)}</legend><ul class="pr">${o.map((x,j)=>`<li><span>${esc(x)}</span><div class="tres" role="radiogroup" aria-label="${esc(x)}">${['Essencial','Útil','Não preciso'].map(v=>`<button type="button" data-k="${id}_${j}" data-t="um" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div></li>`).join('')}</ul></fieldset></div>`;
+ return `<div class="q" data-q="${id}"><label class="t" for="f_${id}">${esc(l)}</label>${a}${t==='longo'?`<textarea id="f_${id}" data-k="${id}"></textarea>`:`<input id="f_${id}" data-k="${id}" type="text">`}</div>`;
+}
+$('#form').innerHTML=P.map((p,i)=>`<section class="parte" id="parte-${i+1}"><div class="cab"><span class="n">${i+1}</span><h2>${esc(p.t)}</h2><p class="decide"><b>Decide:</b> ${esc(p.d)}</p></div><div class="cartao">${p.q.map(qHTML).join('')}</div></section>`).join('');
+$('#seg').innerHTML=P.map((p,i)=>`<a href="#parte-${i+1}" aria-label="Parte ${i+1}: ${esc(p.t)}"><i></i></a>`).join('');
+
+function paint(){
+ document.querySelectorAll('[data-k]').forEach(el=>{const v=A[el.dataset.k];
+  if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',String(Array.isArray(v)?v.includes(el.dataset.v):v===el.dataset.v));
+  else if(document.activeElement!==el)el.value=v??''});
+ P.forEach(p=>p.q.forEach(q=>{document.querySelector(`[data-q="${q[0]}"]`).hidden=!visible(q)}));
+ let tot=0,ok=0;
+ P.forEach((p,i)=>{const it=itens(p),n=it.filter(has).length;tot+=it.length;ok+=n;$('#seg').children[i].firstChild.style.width=(it.length?n/it.length*100:0)+'%'});
+ $('#pt').textContent=`${ok} de ${tot} itens`;
+ $('#resumo').textContent=ok?`Você respondeu ${ok} de ${tot} itens. O que ficou em branco também ajuda: mostra o que não é prioridade.`:'Responda o que puder antes de enviar.';
+ const t=texto();$('#wa').href='https://wa.me/?text='+encodeURIComponent(t);
+ $('#em').href='mailto:?subject='+encodeURIComponent('Questionário do app de avaliação SETia')+'&body='+encodeURIComponent(t);
+}
+function texto(){
+ const L=['Questionário SETia: app de avaliação física','Respondido por: Robson',''];
+ P.forEach((p,i)=>{const r=[];p.q.filter(visible).forEach(([id,l,t,o])=>{
+   if(t==='prio'){const g={'Essencial':[],'Útil':[],'Não preciso':[]};o.forEach((x,j)=>{const v=A[id+'_'+j];if(v)g[v].push(x)});for(const k in g)if(g[k].length)r.push(`${k}: ${g[k].join('; ')}`)}
+   else if(has(id))r.push(`${l} ${Array.isArray(A[id])?A[id].join(', '):String(A[id]).trim()}`)});
+  if(r.length)L.push(`${i+1}. ${p.t}`,...r.map(x=>'- '+x),'')});
+ return L.join('\n');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+ if(b.dataset.t==='varios'){const s=new Set(A[k]||[]);s.has(v)?s.delete(v):s.add(v);A[k]=[...s]}else A[k]=A[k]===v?null:v;save();paint()});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.k)A[el.dataset.k]=el.value;else return;save();paint()});
+$('#cp').onclick=async()=>{const t=texto(),ta=$('#txt');try{await navigator.clipboard.writeText(t);$('#aviso').textContent='Respostas copiadas. Cole numa conversa ou num e-mail.'}catch(_){ta.hidden=false;ta.value=t;ta.focus();ta.select();$('#aviso').textContent='Não foi possível copiar sozinho: selecione o texto abaixo e copie.'}};
+paint();
+}
+</script>
+</body>
+</html>
